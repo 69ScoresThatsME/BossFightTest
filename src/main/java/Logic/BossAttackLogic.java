@@ -14,8 +14,7 @@ public abstract class BossAttackLogic {
 
     public static void attack(int amount,int i,int j) {
         if (!(BossArea.mapPane[i][j] instanceof PlayerPane)) return;
-        HealthLogic.healthPoint-=amount;
-        if (HealthLogic.healthPoint<0) HealthLogic.healthPoint=0;
+        HealthLogic.healthPoint-=Math.min(HealthLogic.healthPoint,amount);
     }
 
 
